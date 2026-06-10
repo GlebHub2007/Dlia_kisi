@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Для Доминики 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #ffe0f0 0%, #ffc0d0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .glass-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #ff99cc;
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+            border-bottom: 2px dotted #ffb6c1;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            color: #d4729e;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid #ffb6c1;
+            border-radius: 60px;
+            background: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff85b3, #ff5e9e);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .small-btn {
+            background: rgba(255, 105, 180, 0.3);
+            box-shadow: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: normal;
+            width: auto;
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .error-message {
+            color: #ff3366;
+            background: #ffe0e8;
+            padding: 12px;
+            border-radius: 40px;
+            margin-top: 16px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anime-girl {
+            font-size: 80px;
+            margin: 10px 0;
+        }
+
+        .message {
+            background: #fff0f5;
+            border-radius: 32px;
+            padding: 24px;
+            margin: 24px 0;
+            line-height: 1.6;
+            color: #b44d6f;
+            font-size: 1rem;
+        }
+
+        .floating-hearts {
+            font-size: 24px;
+            letter-spacing: 8px;
+            margin-top: 16px;
+        }
+
+        .secret-message-box {
+            background: rgba(255, 240, 245, 0.98);
+            border-radius: 40px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px dashed #ff99cc;
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 24px 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .anime-girl {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card" id="app">
+    <!-- ЭКРАН ВВОДА ИМЕНИ -->
+    <div id="loginScreen">
+        <div class="anime-girl">🎀🌸🎀</div>
+        <h1>только для тебя</h1>
+        <div class="subtitle">введи своё имя</div>
+        <div class="input-group">
+            <label>как тебя зовут?</label>
+            <input type="text" id="nameInput" placeholder="напиши здесь..." autocomplete="off">
+        </div>
+        <button id="checkBtn">ВОЙТИ ➤</button>
+        <div class="error-message" id="errorMsg">⚠️ Ой... это не Доминика. А кто это? ⚠️</div>
+        <div class="floating-hearts">♡ ♡ ♡</div>
+    </div>
+
+    <!-- ПРОМЕЖУТОЧНЫЙ ЭКРАН -->
+    <div id="intermediateScreen" class="hidden">
+        <div class="anime-girl">🌸🌷🌸</div>
+        <h1>привет, Доминика ✨</h1>
+        <div class="subtitle">ты почти внутри...</div>
+        <button id="showCardBtn">🌸 Показать открытку 🌸</button>
+    </div>
+
+    <!-- ОСНОВНАЯ ОТКРЫТКА -->
+    <div id="secretContent" class="hidden">
+        <div class="anime-girl">🎀💖🎀</div>
+        <h1>♡ Доминика ♡</h1>
+        <div class="heart-text">❤️ ты зашла... ❤️</div>
+
+        <!-- Вместо фото - просто милые эмодзи -->
+        <div style="font-size: 64px; margin: 16px 0;">🐱🌸🐱</div>
+
+        <div class="message">
+            ✨ <strong>привет</strong> ✨<br><br>
+            Я знаю, что мы сейчас не очень много общаемся...<br>
+            Ты стала появляться в моих снах.<br>
+            Не пугайся, сны хорошие:)<br>
+            Просто я подумал: а почему бы не написать это?.<br>
+            Никаких обязательств, просто тёплые слова. 🌙<br><br>
+            🌙Пусть у тебя всё будет отлично!🌙<br>
+            желаю тебе улыбаться почаще 🍰<br>																									
+            и чтобы вокруг было только добро 🐱
+        </div>
+
+        <div style="margin: 10px 0;">
+            <button id="likeBtn" class="small-btn">💖 Если понравилось 💖</button>
+        </div>
+        <div style="margin: 10px 0;">
+            <button id="secretNoteBtn" class="small-btn">📝 От себя</button>
+        </div>
+
+        <div id="secretNoteBox" class="secret-message-box hidden">
+            <div class="flex-buttons">
+                <button id="closeSecretBox" class="small-btn" style="background:#ffb6c1;">← Назад</button>
+            </div>
+            <p style="margin: 16px 0; color:#b44d6f;">Глеб никогда в жизни не увидит это сообщение, можешь написать пару слов от себя</p>
+            <textarea id="userMessage" rows="3" placeholder="твои слова..."></textarea>
+            <button id="submitSecretMsg" class="small-btn" style="margin-top:12px; background:#ff85b3;">Подтвердить</button>
+        </div>
+
+        <div class="floating-hearts">💖 ✨ 🌸 ✨ 💖</div>
+        <div style="font-size: 12px; margin-top: 20px; color: #ff99bb;">сделано специально для тебя</div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginScreen = document.getElementById('loginScreen');
+        const intermediateScreen = document.getElementById('intermediateScreen');
+        const secretContent = document.getElementById('secretContent');
+        const checkBtn = document.getElementById('checkBtn');
+        const nameInput = document.getElementById('nameInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const showCardBtn = document.getElementById('showCardBtn');
+        const likeBtn = document.getElementById('likeBtn');
+        const secretNoteBtn = document.getElementById('secretNoteBtn');
+        const secretNoteBox = document.getElementById('secretNoteBox');
+        const closeSecretBox = document.getElementById('closeSecretBox');
+        const submitSecretMsg = document.getElementById('submitSecretMsg');
+        const userMessage = document.getElementById('userMessage');
+
+        const CORRECT_NAME = "Доминика";
+
+        function checkName() {
+            let enteredName = nameInput.value.trim();
+            if (enteredName === CORRECT_NAME) {
+                loginScreen.style.display = 'none';
+                intermediateScreen.classList.remove('hidden');
+                errorMsg.style.display = 'none';
+            } else {
+                errorMsg.style.display = 'block';
+                setTimeout(() => {
+                    errorMsg.style.display = 'none';
+                }, 3000);
+                nameInput.value = '';
+                nameInput.focus();
+            }
+        }
+
+        checkBtn.onclick = checkName;
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkName();
+            }
+        });
+
+        if (showCardBtn) {
+            showCardBtn.onclick = function() {
+                intermediateScreen.classList.add('hidden');
+                secretContent.classList.remove('hidden');
+                secretContent.classList.add('fade-in');
+            };
+        }
+
+        if (likeBtn) {
+            likeBtn.onclick = function() {
+                alert("Кнопка для твоего хорошего настроения💕 \nЗнаешь, даже просто этот клик — уже приятен. \nБуду рад если напишешь от сердца, даже сущий пустяк \nНу а милая прогулка останется чем-то около мечты \nБереги себя😊");
+            };
+        }
+
+        if (secretNoteBtn) {
+            secretNoteBtn.onclick = function() {
+                secretNoteBox.classList.remove('hidden');
+            };
+        }
+
+        if (closeSecretBox) {
+            closeSecretBox.onclick = function() {
+                secretNoteBox.classList.add('hidden');
+                if (userMessage) userMessage.value = '';
+            };
+        }
+
+        if (submitSecretMsg) {
+            submitSecretMsg.onclick = function() {
+                const msg = userMessage.value.trim();
+                if (msg === "") {
+                    alert("Напиши хоть что-нибудь...");
+                    return;
+                }
+                alert("Спасибо ☺️ Даю слово что это сообщение будет летать в интернет пространстве и его не увидит никто.");
+                secretNoteBox.classList.add('hidden');
+                userMessage.value = '';
+            };
+        }
+    });
+</script>
+</body>
+</html>
